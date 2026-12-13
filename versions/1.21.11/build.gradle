@@ -1,0 +1,34 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
+}
+
+ext {
+    minecraft_version = '1.21.11'
+    loader_version = '0.19.3'
+    fabric_api_version = '0.141.6+1.21.11'
+    modmenu_version = '17.0.1'
+    java_level = 21
+    mixin_compat = 'JAVA_21'
+    minecraft_range = '~1.21.11'
+    gui_platform = 'platform/1.21.x/src/main/java'
+}
+
+repositories {
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // Mod Menu is optional at runtime; the entrypoint is only resolved when it is present.
+    modCompileOnly "com.terraformersmc:modmenu:${modmenu_version}"
+}
+
+apply from: rootProject.file('gradle/line-conventions.gradle')

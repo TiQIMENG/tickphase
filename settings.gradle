@@ -1,0 +1,23 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'tickphase'
+
+// One project per Minecraft line. The source of truth lives in common/; each line
+// only supplies the files that genuinely differ (build script, mod metadata, mixin
+// config, and a handful of mapping-shaped type aliases).
+include 'mc1_21_11', 'mc26_1', 'mc26_2', 'mc26_3', 'mc26_4'
+project(':mc1_21_11').projectDir = file('versions/1.21.11')
+project(':mc26_1').projectDir = file('versions/26.1')
+project(':mc26_2').projectDir = file('versions/26.2')
+project(':mc26_3').projectDir = file('versions/26.3')
+project(':mc26_4').projectDir = file('versions/26.4')

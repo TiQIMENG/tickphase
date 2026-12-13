@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "tickphase",
+  "version": "${version}",
+  "name": "Tickphase",
+  "description": "Shows how far your client tick sits from the server's tick boundary.",
+  "authors": [
+    "Larkdream"
+  ],
+  "license": "MIT",
+  "icon": "assets/tickphase/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.larkdream.tickphase.TickphaseClient"
+    ],
+    "modmenu": [
+      "com.larkdream.tickphase.integration.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "tickphase.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${minecraft_range}",
+    "java": ">=${java_level}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

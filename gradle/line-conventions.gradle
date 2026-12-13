@@ -1,0 +1,49 @@
+/* Shared build wiring. Each line script pins its own versions, then applies this file. */
+
+group = rootProject.findProperty('mod_group')
+version = rootProject.findProperty('mod_version')
+
+base {
+    archivesName = "tickphase-mc${minecraft_version}"
+}
+
+def commonRoot = rootProject.file('common/src/main')
+
+sourceSets.main {
+    java.srcDirs = [new File(commonRoot, 'java'), rootProject.file(project.gui_platform), file('src/main/java')]
+    resources.srcDirs = [new File(commonRoot, 'resources'), file('src/main/resources')]
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_range', project.minecraft_range
+    inputs.property 'mixin_compat', project.mixin_compat
+    inputs.property 'java_level', project.java_level
+
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand version: project.version,
+               minecraft_range: project.minecraft_range,
+               mixin_compat: project.mixin_compat,
+               java_level: project.java_level
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(project.java_level as int)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Dumps this line's compile classpath for javap checks. Not part of any build.
+tasks.register('writeCompileClasspath') {
+    doLast {
+        def out = layout.buildDirectory.file('compile-classpath.txt').get().asFile
+        out.parentFile.mkdirs()
+        out.text = configurations.compileClasspath.files.collect { it.absolutePath }.join('\n')
+        println "classpath -> ${out}"
+    }
+}

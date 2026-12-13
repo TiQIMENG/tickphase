@@ -1,0 +1,29 @@
+plugins {
+    id 'base'
+}
+
+// Every line builds; three of them ship.
+//   1.21.11 -> 1.21.x GUI era
+//   26.1    -> built against 26.1.2, declared >=26.1 <26.4 (same sources compile on 26.2/26.3)
+//   26.4    -> its own platform, extractRenderState lost the pointer args there
+// 26.2 and 26.3 stay in the build as compile-time proof for the 26.1 jar, not as files.
+tasks.named('build') {
+    dependsOn subprojects.collect { "${it.path}:build" }
+}
+
+tasks.register('dist', Copy) {
+    group = 'distribution'
+    description = 'Collects the shipped jars into build/dist.'
+    destinationDir = layout.buildDirectory.dir('dist').get().asFile
+    subprojects.each { sub ->
+        from(sub.layout.buildDirectory.dir('libs')) {
+            include '*.jar'
+            exclude 'tickphase-mc26.2-*.jar'
+            exclude 'tickphase-mc26.3-*.jar'
+        }
+    }
+}
+
+tasks.named('build') {
+    finalizedBy 'dist'
+}

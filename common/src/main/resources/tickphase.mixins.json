@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.larkdream.tickphase.mixin",
+  "compatibilityLevel": "${mixin_compat}",
+  "mixins": [],
+  "client": [
+    "ConnectionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

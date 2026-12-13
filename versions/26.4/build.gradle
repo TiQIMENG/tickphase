@@ -1,0 +1,33 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+ext {
+    minecraft_version = '26.4'
+    loader_version = '0.20.1'
+    fabric_api_version = '0.169.3+26.4'
+    modmenu_version = '21.0.3'
+    java_level = 25
+    mixin_compat = 'JAVA_25'
+    minecraft_range = '~26.4'
+    gui_platform = 'platform/26.4/src/main/java'
+}
+
+repositories {
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // Mod Menu is optional at runtime; the entrypoint is only resolved when it is present.
+    compileOnly "com.terraformersmc:modmenu:${modmenu_version}"
+}
+
+apply from: rootProject.file('gradle/line-conventions.gradle')
